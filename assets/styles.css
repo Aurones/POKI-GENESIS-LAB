@@ -9,14 +9,14 @@
   --subtle: #cbb9da;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 280px; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+body { margin: 0; min-width: 280px; padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 button, input, select { font: inherit; }
 button { min-height: 44px; border: 1px solid #382c49; border-radius: .72rem; background: #1c152a; color: #eee4fa; cursor: pointer; padding: .48rem .8rem; }
 button:hover { background: #2a1d3f; }
 button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #d5adff; outline-offset: 3px; }
 button[aria-pressed="true"] { background: #35234f; border-color: #5f4780; color: #f8efff; }
 button:disabled { opacity: .52; cursor: default; }
-.topbar { max-width: 1500px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: 1rem clamp(.75rem, 3.1vw, 2.6rem); border-bottom: 1px solid #21192e; }
+.topbar { max-width: 1500px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: .7rem; padding: calc(1rem + env(safe-area-inset-top)) clamp(.75rem, 3.1vw, 2.6rem) 1rem; border-bottom: 1px solid #21192e; }
 .brand { display: flex; align-items: center; gap: .75rem; white-space: nowrap; }
 .brand-symbol { color: #ddbdff; font-size: 1.65rem; display: grid; place-items: center; width: 37px; height: 37px; background: #221732; border: 1px solid #4b3364; border-radius: .79rem; }
 h1 { font-size: clamp(1rem, 2vw, 1.23rem); line-height: 1; margin: 0; letter-spacing: .075em; font-weight: 750; }
@@ -73,22 +73,31 @@ pre { white-space: pre-wrap; font-size: .82rem; line-height: 1.5; color: #d9c8e5
 #performance { font-size: .8rem; color: #c8b3d8; font-variant-numeric: tabular-nums; }
 .notice { margin-top: .65rem; line-height: 1.45; }
 [hidden] { display: none !important; }
-body.minimal .workspace { display: block; padding-block: .55rem; }
-body.minimal .sidebar, body.minimal .gestures, body.minimal .stage-head, body.minimal .stage-bottom { display: none; }
-body.minimal .chamber { height: calc(100dvh - 5.3rem - env(safe-area-inset-top) - env(safe-area-inset-bottom)); min-height: 12rem; }
+body.minimal { overflow: hidden; }
+body.minimal .workspace { position: fixed; inset: 0; z-index: 2; display: block; max-width: none; margin: 0; padding: 0; }
+body.minimal .observation { position: static; }
+body.minimal .sidebar, body.minimal .gestures, body.minimal .stage-head, body.minimal .stage-bottom,
+body.minimal .brand { display: none; }
+body.minimal .chamber { height: 100dvh; min-height: 0; border: 0; border-radius: 0; }
+body.minimal .topbar { position: fixed; z-index: 3; top: calc(.65rem + env(safe-area-inset-top));
+  right: calc(.7rem + env(safe-area-inset-right)); padding: 0; border: 0; }
 @media (min-width: 761px) { .observation { position: sticky; top: .8rem; } }
 @media (max-width: 760px) {
-  .topbar { padding-block: .62rem; }
+  .topbar { padding-block: calc(.62rem + env(safe-area-inset-top)) .62rem; }
   .brand { gap: .48rem; }
   #hide { font-size: .82rem; padding-inline: .5rem; }
-  .workspace { grid-template-columns: 1fr; padding-top: .7rem; }
+  .workspace { grid-template-columns: minmax(0, 1fr); padding-top: .7rem; }
   .chamber { height: clamp(16rem, 56dvh, 45rem); border-radius: .9rem; }
   .stage-head, .stage-bottom { left: .7rem; right: .7rem; }
   .gestures { flex-direction: column; gap: .18rem; padding: .66rem .12rem 0; }
-  #observe { display: grid; grid-template-columns: 1fr 1fr; gap: .53rem; }
-  .card { padding: .78rem; }
+  #observe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .53rem; }
+  .card { padding: .78rem; min-width: 0; }
+  .card-heading { flex-wrap: wrap; }
+  .metric { grid-template-columns: minmax(0, 1fr) auto; }
+  .metric meter { min-width: 0; }
+  .pairs dd { overflow-wrap: anywhere; }
   .pairs div { grid-template-columns: 1fr; }
   dd { text-align: left; }
 }
-@media (max-width: 345px) { .lab { display: none; } }
+@media (max-width: 345px) { .lab { display: none; } #observe { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; } }
