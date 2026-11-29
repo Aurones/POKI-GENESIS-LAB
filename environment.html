@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>POKI Genesis — Environment Lab</title>
+  <link rel="stylesheet" href="./assets/v0.5.0/environment.css">
+  <script type="module" src="./assets/v0.5.0/environment.js"></script>
+</head>
+<body>
+  <main>
+    <section id="habitat" aria-label="Организм в экспериментальной среде">
+      <canvas id="objects" aria-hidden="true"></canvas>
+      <canvas id="organism" aria-hidden="true"></canvas>
+    </section>
+    <header>
+      <a href="./?v=0.5.0" aria-label="Вернуться в GENESIS LAB">← GENESIS LAB</a>
+      <button id="toggle" aria-controls="diagnostics" aria-expanded="false">Диагностика</button>
+    </header>
+    <aside id="diagnostics" hidden aria-label="Диагностика среды">
+      <div class="controls">
+        <label>Seed <input id="seed" value="environment:01" maxlength="128"></label>
+        <button id="run">Наблюдать 5 минут</button>
+        <button id="resume" hidden>Вернуться к сохранению</button>
+      </div>
+      <p id="phase" role="status"></p>
+      <p id="attention"></p>
+      <p id="inspection">Коснитесь объекта, чтобы увидеть его свойства.</p>
+      <details>
+        <summary>Решения и исходы</summary>
+        <ol id="journal"></ol>
+        <button id="download">Скачать журнал</button>
+      </details>
+    </aside>
+    <p id="warning" role="status" hidden></p>
+  </main>
+</body>
+</html>

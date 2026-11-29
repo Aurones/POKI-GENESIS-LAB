@@ -75,11 +75,13 @@ pre { white-space: pre-wrap; font-size: .82rem; line-height: 1.5; color: #d9c8e5
   background: #171124de; color: #e5d3f1; font-size: .75rem; font-variant-numeric: tabular-nums; pointer-events: none; }
 .notice { margin-top: .65rem; line-height: 1.45; }
 [hidden] { display: none !important; }
+.environment-link { color: inherit; text-decoration: none; padding: .5rem; border-radius: .45rem; }
+.environment-link:focus-visible { outline: 2px solid #b9a3ff; }
 body.minimal { overflow: hidden; }
 body.minimal .workspace { position: fixed; inset: 0; z-index: 2; display: block; max-width: none; margin: 0; padding: 0; }
 body.minimal .observation { position: static; }
 body.minimal .sidebar, body.minimal .gestures, body.minimal .stage-head, body.minimal .stage-bottom,
-body.minimal .brand { display: none; }
+body.minimal .brand, body.minimal .environment-link { display: none; }
 body.minimal .chamber { height: 100dvh; min-height: 0; border: 0; border-radius: 0; }
 body.minimal .topbar { position: fixed; z-index: 3; top: calc(.65rem + env(safe-area-inset-top));
   right: calc(.7rem + env(safe-area-inset-right)); padding: 0; border: 0; }

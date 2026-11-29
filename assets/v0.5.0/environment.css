@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark;
+  font: 15px/1.45 system-ui, sans-serif;
+  color: #e2e0fa;
+  background: #0b0a16;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; overscroll-behavior: none; }
+main {
+  height: 100vh;
+  height: 100dvh;
+  position: relative;
+  isolation: isolate;
+}
+#habitat {
+  width: min(100%, 48rem);
+  height: 100%;
+  position: relative;
+  margin: auto;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #19152c 0%, #100e21 51%, #0b0a16 79%);
+}
+canvas { position: absolute; width: 100%; height: 100%; display: block; }
+header {
+  position: absolute;
+  top: max(.75rem, env(safe-area-inset-top));
+  left: max(.85rem, env(safe-area-inset-left));
+  right: max(.85rem, env(safe-area-inset-right));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  pointer-events: none;
+}
+header a, header button { pointer-events: auto; }
+a, button, input { color: inherit; font: inherit; }
+a, button {
+  background: #161326e8;
+  border: 1px solid #53496d;
+  border-radius: .65rem;
+  padding: .55rem .75rem;
+  text-decoration: none;
+}
+button { min-height: 44px; cursor: pointer; }
+:focus-visible { outline: 2px solid #b9a3ff; outline-offset: 3px; }
+aside {
+  position: absolute;
+  right: max(.85rem, env(safe-area-inset-right));
+  bottom: max(.85rem, env(safe-area-inset-bottom));
+  width: min(29rem, calc(100% - 1.7rem));
+  max-height: min(43dvh, 24rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: .85rem;
+  border: 1px solid #53496d;
+  border-radius: 1rem;
+  background: #171327f5;
+}
+.controls { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
+input {
+  width: 9rem;
+  max-width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+  background: #100d1c;
+  border: 1px solid #53496d;
+  border-radius: .5rem;
+  padding: 0 .5rem;
+}
+p { margin: .55rem 0; }
+summary { cursor: pointer; }
+ol { padding-left: 1.6rem; }
+li { margin: .35rem 0; }
+#warning {
+  position: absolute;
+  inset: auto 1rem max(1rem, env(safe-area-inset-bottom));
+  padding: .65rem;
+  background: #171327;
+  border-radius: .7rem;
+}
