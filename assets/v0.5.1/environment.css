@@ -33,7 +33,7 @@ header {
   pointer-events: none;
 }
 header a, header button { pointer-events: auto; }
-a, button, input { color: inherit; font: inherit; }
+a, button, input, select { color: inherit; font: inherit; }
 a, button {
   background: #161326e8;
   border: 1px solid #53496d;
@@ -67,6 +67,10 @@ input {
   border-radius: .5rem;
   padding: 0 .5rem;
 }
+input[type="checkbox"] { width: 1.1rem; min-height: 0; vertical-align: middle; accent-color: #b9a3ff; }
+select { min-height: 44px; border: 1px solid #53496d; border-radius: .5rem; background: #100d1c; }
+#preview-canvas { position: static; height: 9rem; margin-top: .5rem; border-radius: .55rem;
+  background: #100e21; touch-action: none; }
 p { margin: .55rem 0; }
 summary { cursor: pointer; }
 ol { padding-left: 1.6rem; }
