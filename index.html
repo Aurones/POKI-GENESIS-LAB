@@ -6,18 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0913">
   <meta name="description" content="Лаборатория наблюдения за цифровым организмом POKI GENESIS">
-  <title>POKI GENESIS LAB v0.4.1</title>
+  <title>POKI GENESIS · NOVA 3.0</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/v0.4.1/styles.css">
+  <link rel="stylesheet" href="./assets/v0.4.2/styles.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-symbol" aria-hidden="true">✦</span><h1>POKI <span>GENESIS</span></h1><span class="label lab">LAB v0.4.1</span></div>
+    <div class="brand"><span class="brand-symbol" aria-hidden="true">✦</span><h1>POKI <span>GENESIS</span></h1><span class="label lab">LAB</span></div>
     <div class="topbar-actions">
-      <div class="render-controls" role="group" aria-label="Рендер организма">
-        <button id="renderer-canvas" type="button" aria-label="Canvas 2D" aria-pressed="true">2D</button>
-        <button id="renderer-three" type="button" aria-label="Three.js 3D" aria-pressed="false">3D</button>
-      </div>
       <button id="hide" type="button" aria-pressed="false" aria-labelledby="hide-label"><span aria-hidden="true">⌗</span> <span id="hide-label">На весь экран</span></button>
     </div>
   </header>
@@ -26,7 +22,6 @@
       <div class="chamber" id="chamber">
         <div id="scene" aria-label="Интерактивная сцена POKI">
           <canvas id="scene-canvas" aria-hidden="true"></canvas>
-          <canvas id="scene-three" aria-hidden="true" hidden></canvas>
         </div>
         <div class="stage-head">
           <span class="label live-label"><span class="live-dot"></span><span id="stage-mode">Наблюдение</span></span>
@@ -34,7 +29,6 @@
         </div>
         <div class="stage-bottom"><span id="stage-action">Подготовка организма</span><span id="stage-emotion">—</span></div>
         <span id="performance">— FPS</span>
-        <p id="renderer-status" role="status" hidden></p>
         <p class="loading" id="loading" role="status">Восстанавливаем состояние…</p>
       </div>
       <div class="gestures" id="gestures"><strong>Взаимодействие</strong><p>Коснитесь, удерживайте или плавно проведите пальцем по телу. Удерживая контакт, перемещайте палец, чтобы POKI мог выбрать следование.</p></div>
@@ -63,7 +57,7 @@
           <label for="seed">Seed организма</label>
           <div class="row"><input id="seed" maxlength="128" type="text" value="nova"><button id="apply-seed" type="button">Открыть</button></div>
           <div class="row"><button id="ordinary" type="button">Обычный</button><button id="rare" type="button">Редкий</button></div>
-          <button id="nova-reference" type="button" aria-pressed="false">NOVA REFERENCE 2.0</button>
+          <button id="nova-reference" type="button" aria-pressed="false">NOVA 3.0</button>
           <label for="rare-branch">Визуальная ветвь</label>
           <select id="rare-branch"><option value="">По состоянию организма</option><option value="ORBIT">ORBIT</option><option value="PULSE">PULSE</option><option value="NEXUS">NEXUS</option></select>
           <label for="emotion">Эмоция</label><select id="emotion"><option value="">Естественная смесь</option></select>
@@ -78,8 +72,7 @@
           <label for="test-fatigue">Усталость <output id="test-fatigue-out">22</output></label><input id="test-fatigue" type="range" min="0" max="100" value="22">
           <div class="row"><button id="force-sleep" type="button">Проверить сон</button><button id="test-deform" type="button">Импульс формы</button></div>
         </section>
-        <details class="card"><summary>Ядро и полосы</summary><div id="core-settings"></div></details>
-        <details class="card"><summary>Материя</summary><div id="matter-settings"></div></details>
+        <details class="card"><summary>Параметры NOVA</summary><label for="nova-color">Цвет тела</label><input id="nova-color" type="color" value="#b6a0d8"><div id="nova-settings"></div></details>
         <details class="card"><summary>Brain и память</summary><pre id="brain" aria-live="off"></pre><ol id="memory"></ol></details>
       </div>
       <div class="diag">
@@ -90,6 +83,6 @@
       <p id="notice" class="notice" role="status"></p>
     </aside>
   </main>
-  <script type="module" src="./assets/v0.4.1/main.js"></script>
+  <script type="module" src="./assets/v0.4.2/main.js"></script>
 </body>
 </html>
