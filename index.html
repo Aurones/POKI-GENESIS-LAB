@@ -8,13 +8,14 @@
   <meta name="description" content="Лаборатория наблюдения за цифровым организмом POKI GENESIS">
   <title>POKI GENESIS · NOVA 3.0</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./assets/v0.5.1/styles.css">
+  <link rel="stylesheet" href="./v0.5.2/assets/styles.css">
+<script>(()=>{const u=new URL(location.href),v=u.searchParams.get("v");if(["0.2","0.3","0.4.1","0.4.2","0.5.0","0.5.1"].includes(v)){u.pathname=u.pathname.replace(/(?:index\.html|environment\.html)?$/,"v"+v+"/index.html");location.replace(u)}})()</script>
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-symbol" aria-hidden="true">✦</span><h1>POKI <span>GENESIS</span></h1><span class="label lab">LAB</span></div>
+    <div class="brand"><span class="brand-symbol" aria-hidden="true">✦</span><h1>POKI <span>GENESIS</span></h1><span class="label lab">ЛАБ</span></div>
     <div class="topbar-actions">
-      <a class="environment-link" href="./environment.html?v=0.5.1">Среда</a>
+      <a class="environment-link" href="./environment.html">Среда</a>
       <button id="hide" type="button" aria-pressed="false" aria-labelledby="hide-label"><span aria-hidden="true">⌗</span> <span id="hide-label">На весь экран</span></button>
     </div>
   </header>
@@ -29,7 +30,7 @@
           <span id="stage-phase">Локальная сессия</span>
         </div>
         <div class="stage-bottom"><span id="stage-action">Подготовка организма</span><span id="stage-emotion">—</span></div>
-        <span id="performance">— FPS</span>
+        <span id="performance">— кадр/с</span>
         <p class="loading" id="loading" role="status">Восстанавливаем состояние…</p>
       </div>
       <div class="gestures" id="gestures"><strong>Взаимодействие</strong><p>Коснитесь, удерживайте или плавно проведите пальцем по телу. Удерживая контакт, перемещайте палец, чтобы POKI мог выбрать следование.</p></div>
@@ -41,7 +42,7 @@
       </nav>
       <div id="observe">
         <section class="card">
-          <div class="card-heading"><h2>Организм</h2><span id="rarity" class="label">MORPH</span></div>
+          <div class="card-heading"><h2>Организм</h2><span id="rarity" class="label">Форма</span></div>
           <dl class="pairs"><div><dt>Возраст</dt><dd id="age">—</dd></div><div><dt>Характер</dt><dd id="temper">—</dd></div><div><dt>Намерение</dt><dd id="action">—</dd></div></dl>
         </section>
         <section class="card">
@@ -55,7 +56,7 @@
         <section class="card">
           <div class="card-heading"><h2>Стенд</h2><span class="label">Песочница</span></div>
           <p>Эксперименты работают с отдельной копией. Основной организм сохраняется локально.</p>
-          <label for="seed">Seed организма</label>
+          <label for="seed">Код организма</label>
           <div class="row"><input id="seed" maxlength="128" type="text" value="nova"><button id="apply-seed" type="button">Открыть</button></div>
           <div class="row"><button id="ordinary" type="button">Обычный</button><button id="rare" type="button">Редкий</button></div>
           <button id="nova-reference" type="button" aria-pressed="false">NOVA 3.0</button>
@@ -74,7 +75,7 @@
           <div class="row"><button id="force-sleep" type="button">Проверить сон</button><button id="test-deform" type="button">Импульс формы</button></div>
         </section>
         <details class="card"><summary>Параметры NOVA</summary><label for="nova-color">Цвет тела</label><input id="nova-color" type="color" value="#b6a0d8"><div id="nova-settings"></div></details>
-        <details class="card"><summary>Brain и память</summary><pre id="brain" aria-live="off"></pre><ol id="memory"></ol></details>
+        <details class="card"><summary>Мышление и память</summary><pre id="brain" aria-live="off"></pre><ol id="memory"></ol></details>
       </div>
       <div class="diag">
         <button id="export" type="button">Экспорт</button><button id="import" type="button">Импорт</button>
@@ -84,6 +85,6 @@
       <p id="notice" class="notice" role="status"></p>
     </aside>
   </main>
-  <script type="module" src="./assets/v0.5.1/main.js"></script>
+  <script type="module" src="./v0.5.2/assets/main.js"></script>
 </body>
 </html>
